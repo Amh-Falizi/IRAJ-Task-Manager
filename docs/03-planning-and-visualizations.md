@@ -1,6 +1,6 @@
 # 🗺️ Planning, Timeline & Task Graph
 
-DevTeam Task Manager includes powerful visualization engines for high-level roadmap planning, sprint management, timeline tracking, and dependency graphing.
+IRAJ Task Manager includes powerful visualization engines for high-level roadmap planning, sprint management, timeline tracking, and dependency graphing.
 
 ---
 

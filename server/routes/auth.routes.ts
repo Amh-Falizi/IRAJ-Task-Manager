@@ -814,7 +814,7 @@ router.get(["/github/callback", "/github/callback/"], async (req: any, res: any)
     const userRes = await fetch("https://api.github.com/user", {
       headers: { 
         Authorization: `Bearer ${tokenData.access_token}`,
-        "User-Agent": "devteam-taskmanager"
+        "User-Agent": "iraj-task-manager"
       }
     });
     const userData = await userRes.json();
@@ -824,7 +824,7 @@ router.get(["/github/callback", "/github/callback/"], async (req: any, res: any)
     const emailsRes = await fetch("https://api.github.com/user/emails", {
       headers: { 
         Authorization: `Bearer ${tokenData.access_token}`,
-        "User-Agent": "devteam-taskmanager"
+        "User-Agent": "iraj-task-manager"
       }
     });
     if (emailsRes.ok) {

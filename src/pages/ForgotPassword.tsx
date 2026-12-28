@@ -70,7 +70,7 @@ export default function ForgotPassword() {
             Σ
           </div>
           <h2 className="text-sm font-bold tracking-tight text-strong uppercase">Recover Password</h2>
-          <p className="text-[10px] text-subtle tracking-widest uppercase">DevTeam Task Manager</p>
+          <p className="text-[10px] text-subtle tracking-widest uppercase">IRAJ Task Manager</p>
         </div>
         
         <p className="text-center text-[10px] text-subtle uppercase tracking-widest pb-2 border-b border-border-subtle/40 w-full">

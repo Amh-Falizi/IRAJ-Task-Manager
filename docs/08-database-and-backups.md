@@ -1,6 +1,6 @@
 # 💾 Database Operations & Backups
 
-DevTeam Task Manager supports zero-config local **SQLite** development and high-performance **PostgreSQL** production environments, accompanied by in-app and CLI backup utilities.
+IRAJ Task Manager supports zero-config local **SQLite** development and high-performance **PostgreSQL** production environments, accompanied by in-app and CLI backup utilities.
 
 ---
 
@@ -15,7 +15,7 @@ The application automatically selects its database driver based on environment v
 
 ## 2. In-App Backup & Restore UI
 
-Admins can manage database backups directly from the **Profile -> Backup & Restore** section:
+Super Admins can manage database backups directly from the **Profile -> Backup & Restore** section:
 
 ### Exporting Options:
 - **Binary SQLite Download (`.sqlite`)**: Direct binary copy of the active SQLite database file.
@@ -89,5 +89,5 @@ docker compose logs -f app
 npm install --production
 npm run build
 npm install -g pm2
-pm2 start dist/server.cjs --name "devteam-taskmanager"
+pm2 start dist/server.cjs --name "iraj-task-manager"
 ```

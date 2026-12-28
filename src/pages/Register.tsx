@@ -134,7 +134,7 @@ export default function Register() {
             Σ
           </div>
           <h2 className="text-sm font-bold tracking-tight text-strong uppercase">Profile Creation</h2>
-          <p className="text-[10px] text-subtle tracking-widest uppercase">DevTeam Task Manager</p>
+          <p className="text-[10px] text-subtle tracking-widest uppercase">IRAJ Task Manager</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

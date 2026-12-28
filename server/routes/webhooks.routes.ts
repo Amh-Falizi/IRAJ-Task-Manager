@@ -202,7 +202,7 @@ webhooksRouter.post("/projects/:projectId/webhooks/:webhookId/test", authenticat
     // Trigger test event
     await webhookService.dispatchProjectEvent(projectId, "webhook.test", {
       test: true,
-      message: "This is a test delivery from DevTeam Task Manager",
+      message: "This is a test delivery from IRAJ Task Manager",
       triggeredBy: {
         id: req.user!.id,
         name: req.user!.name,

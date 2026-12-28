@@ -247,7 +247,7 @@ export class WebhookService {
 
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
-      "User-Agent": "DevTeam-TaskManager-Webhook/1.0",
+      "User-Agent": "IRAJ-Task-Manager-Webhook/1.0",
       "X-Event-Type": event,
       "X-Delivery-Id": deliveryId,
       "X-Delivery-Attempt": String(attempt)
