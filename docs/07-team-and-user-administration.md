@@ -16,14 +16,14 @@ Teams allow you to group users by department or function (e.g. *Frontend Enginee
 
 ---
 
-## 2. Admin User Management (`/users-admin`)
+## 2. Admin User Management (`/admin/users`)
 
-*(Accessible only to users with the **Admin** role)*
+*(Accessible to **Super Admins**, **Admins**, and custom roles that can manage users or roles)*
 
 The Admin User Management panel provides full control over user directory records:
 
 ### Admin Actions:
-- **Role Assignment**: Elevate members to **Manager** or **Admin**, or downgrade roles.
+- **Role Assignment**: Change a user's role. Only a **Super Admin** can assign the Admin or Super Admin role, or edit those accounts.
 - **Account Activation / Deactivation**: Temporarily disable user access without deleting their historical activity or assigned tasks.
 - **Password Reset**: Trigger account recovery or issue temporary passwords.
 - **User Search & Filter**: Filter users by role, department, or active status.
@@ -40,7 +40,7 @@ The User Profile page features an interactive **Grabbable Settings Carousel** fo
 3. **Security Log**: Review active login sessions, OAuth providers linked, and security events.
 4. **Skills & Expertise**: Add and showcase technical skills tags (e.g. `TypeScript`, `React`, `Docker`, `PostgreSQL`).
 5. **Integrations**: Link GitHub/GitLab personal accounts and view active API keys.
-6. **Backup & Restore** *(Admin Only)*: In-app database export and import utility.
+6. **Backup & Restore** *(Super Admin Only)*: In-app database export and import utility.
 
 ### Operating the Settings Carousel:
 - **Mouse Drag / Swipe**: Click and hold on the tab bar to drag and scroll through section tabs smoothly.

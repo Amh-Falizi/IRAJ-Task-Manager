@@ -1,6 +1,6 @@
-# DevTeam Task Manager Documentation
+# IRAJ Task Manager Documentation
 
-Welcome to the official documentation for **DevTeam Task Manager**. This guide provides complete operational instructions for developers, project managers, and system administrators.
+Welcome to the official documentation for **IRAJ Task Manager**. This guide provides complete operational instructions for developers, project managers, and system administrators.
 
 ---
 
@@ -9,7 +9,7 @@ Welcome to the official documentation for **DevTeam Task Manager**. This guide p
 1. [🚀 Getting Started & Authentication](01-getting-started.md)
    - Account Registration & Login
    - Multi-Provider OAuth Setup (Google, GitHub, GitLab)
-   - Role-Based Access Control (Admin, Manager, Member)
+   - Role-Based Access Control (built-in and custom roles)
    - UI Layout, Sidebar Navigation & Theme Options
 
 2. [📋 Project & Board Management](02-project-and-board-management.md)

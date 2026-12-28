@@ -1,16 +1,16 @@
 # 🚀 Getting Started & Authentication
 
-This guide covers getting started with DevTeam Task Manager, navigating the application, authenticating accounts, and understanding role permissions.
+This guide covers getting started with IRAJ Task Manager, navigating the application, authenticating accounts, and understanding role permissions.
 
 ---
 
 ## 1. Account Registration & Login
 
-When accessing DevTeam Task Manager for the first time:
+When accessing IRAJ Task Manager for the first time:
 1. Navigate to the `/login` screen.
 2. If you do not have an account, click **"Sign Up"** or visit `/register`.
-3. Provide your Full Name, Email, Password, and select your primary role/department if prompted.
-4. **First Account Admin Elevation**: The first registered user in the database is automatically granted the **Admin** role. Subsequent users receive default **Member** permissions until promoted by an Admin.
+3. Provide your Full Name, Email and Password.
+4. **First Account**: The first registered user becomes the **Super Admin**. Everyone who registers after that starts as a **Developer** until a Super Admin or Admin changes their role.
 
 ---
 
@@ -27,13 +27,27 @@ You can sign in using third-party identity providers if configured in the enviro
 
 ## 3. Role-Based Access Control (RBAC)
 
-The application enforces three distinct user access tiers:
+There are nine built-in roles. These are their default permissions:
 
-| Role | Permissions & Capabilities |
-| :--- | :--- |
-| **Admin** | Full system administration. Can manage users, alter user roles, configure system settings, view all projects, perform database backup/restores, and delete records. |
-| **Manager** | Can create projects, edit team configurations, manage milestones and sprints, assign tasks, and trigger remote Git branch creation. |
-| **Member** | Can view assigned projects and tasks, move tasks across Kanban columns, add subtasks and comments, create remote branches, and edit documents. |
+| Role | Create tasks | Edit any task | Delete tasks | Create projects | Create teams | Manage users |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Super Admin** | Yes | Yes | Yes | Yes | Yes | Yes |
+| **Admin** | Yes | Yes | Yes | Yes | Yes | Yes |
+| **Manager** | Yes | Yes | Yes | Yes | Yes | - |
+| **Product Owner** | Yes | Yes | Yes | Yes | - | - |
+| **Scrum Master** | Yes | Yes | - | - | Yes | - |
+| **QA Engineer** | Yes | Yes | - | - | - | - |
+| **Developer** | - | - | - | - | - | - |
+| **Designer** | - | - | - | - | - | - |
+| **Viewer** | - | - | - | - | - | - |
+
+- **Super Admin only**: Assign the Admin and Super Admin roles, edit those accounts, and export or restore the database. Managing roles is also Super Admin only unless a custom role is given that permission.
+- **Super Admin and Admin**: Can open every project. Everyone else sees only projects they own or belong to, directly or through a team.
+- **Developer and Designer**: Can update the status and details of tasks assigned to them, but not the assignee, priority or deadline.
+- **Viewer**: Meant for read-only access.
+- **Custom roles**: A Super Admin can create new roles and change the permissions of any role except Super Admin.
+
+Each project also has its own member roles (admin, lead, contributor, member and viewer). Project owners, admins and leads can edit any task in that project.
 
 ---
 
@@ -50,7 +64,7 @@ The application enforces three distinct user access tiers:
   - **Calendar**: Deadlines and milestone timeline view.
   - **Documents**: Central wiki for PRDs, architectural guides, and meeting notes.
   - **Teams**: Manage team structures, domains, and member memberships.
-  - **Users Admin** *(Admin Only)*: User account directory and access control.
+  - **Admin** *(Super Admins, Admins and roles that manage users or roles)*: User account directory and access control.
 
 ### Top Header Bar
 - **Global Search (`Cmd/Ctrl + K`)**: Instant search across tasks, projects, documents, and users.

@@ -46,7 +46,7 @@ export async function runBackgroundPrSync() {
 
           if (provider === "github") {
             const headers: Record<string, string> = {
-              "User-Agent": "devteam-taskmanager",
+              "User-Agent": "iraj-task-manager",
               Accept: "application/vnd.github.v3+json",
               ...(token ? { Authorization: `Bearer ${token}` } : {})
             };

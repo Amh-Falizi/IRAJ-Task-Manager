@@ -292,7 +292,7 @@ router.get("/projects/:id/git/branches", authenticateToken, async (req: AuthRequ
     try {
       if (provider === 'github') {
         const headers: Record<string, string> = {
-          'User-Agent': 'devteam-taskmanager',
+          'User-Agent': 'iraj-task-manager',
           'Accept': 'application/vnd.github.v3+json'
         };
         if (token) headers['Authorization'] = `Bearer ${token}`;
@@ -424,7 +424,7 @@ router.post("/projects/:id/git/branches", authenticateToken, async (req: AuthReq
       try {
         if (provider === 'github') {
           const headers: Record<string, string> = {
-            'User-Agent': 'devteam-taskmanager',
+            'User-Agent': 'iraj-task-manager',
             'Accept': 'application/vnd.github.v3+json',
             'Authorization': `Bearer ${token}`
           };
@@ -617,7 +617,7 @@ router.post("/projects/:id/git/pull-requests", authenticateToken, async (req: Au
           const ghRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/pulls`, {
             method: 'POST',
             headers: {
-              'User-Agent': 'devteam-taskmanager',
+              'User-Agent': 'iraj-task-manager',
               'Accept': 'application/vnd.github.v3+json',
               'Authorization': `Bearer ${token}`,
               'Content-Type': 'application/json'
@@ -627,7 +627,7 @@ router.post("/projects/:id/git/pull-requests", authenticateToken, async (req: Au
               title: title || `[Task] ${sourceBranch}`,
               head: sourceBranch,
               base: baseBranch,
-              body: description || `Automated Pull Request created from DevTeam TaskManager`
+              body: description || `Automated Pull Request created from IRAJ Task Manager`
             })
           });
 
@@ -653,7 +653,7 @@ router.post("/projects/:id/git/pull-requests", authenticateToken, async (req: Au
               title: title || `[Task] ${sourceBranch}`,
               source_branch: sourceBranch,
               target_branch: baseBranch,
-              description: description || `Automated Merge Request created from DevTeam TaskManager`
+              description: description || `Automated Merge Request created from IRAJ Task Manager`
             })
           });
 
@@ -793,7 +793,7 @@ router.post("/projects/:id/git/pull-requests/sync", authenticateToken, async (re
 
         if (provider === 'github') {
           const headers: Record<string, string> = {
-            'User-Agent': 'devteam-taskmanager',
+            'User-Agent': 'iraj-task-manager',
             'Accept': 'application/vnd.github.v3+json',
             'Authorization': `Bearer ${token}`
           };
