@@ -1,97 +1,110 @@
 # IRAJ Task Manager
 
-A full-stack task management, roadmap planning, and progress tracking application built for software development teams. Features Git branch generation, Kanban board workflows, D3.js timeline charts, task dependency graphing, product documentation wiki, and flexible database backup tools.
+A self-hosted task manager for software teams. Plan milestones, run a Kanban board, see what is blocking what, and create Git branches from the tasks themselves.
 
----
+![Kanban board with four columns, showing priorities, milestones, due dates and blocked tasks](docs/images/board.png)
 
-## 📖 Comprehensive Documentation
+## Features
 
-Full operational guides and feature documentation are available in the [`/docs`](./docs/README.md) folder:
+- **Kanban board:** drag tasks between columns, add your own columns, and filter by person, priority or status.
+- **Dependencies:** mark which tasks block others, then see them on the board, in a graph and on a timeline.
+- **Planning:** group tasks into milestones and follow their progress on a roadmap.
+- **GitHub and GitLab:** create branches and pull or merge requests from a task. With webhooks set up, merging one moves its task to Done.
+- **Roles and permissions:** nine built-in roles, from Super Admin to Viewer, plus custom roles.
+- **Sign-in:** email and password, Google, GitHub or GitLab.
+- **Documents:** write project notes and specs in Markdown.
+- **Backups:** export and restore the whole workspace as JSON.
 
-- **[🚀 Getting Started & Auth](./docs/01-getting-started.md)**: Accounts, OAuth (Google, GitHub, GitLab), RBAC roles, sidebar navigation.
-- **[📋 Project & Board Management](./docs/02-project-and-board-management.md)**: Projects, Kanban workflow, Task modal, subtasks, global search (`Cmd/Ctrl+K`).
-- **[🗺️ Planning, Timeline & Task Graph](./docs/03-planning-and-visualizations.md)**: Milestones, sprints, D3 Gantt timeline chart, Dagre/React Flow task graph.
-- **[🌿 Git & Branch Management](./docs/04-git-and-branch-management.md)**: Linking GitHub/GitLab, remote branch creation, PR/MR links, terminal checkout commands.
-- **[📝 Product Documentation & PRDs](./docs/05-documents-and-wiki.md)**: Markdown editor, live side-by-side preview, wiki categories.
-- **[📅 Calendar & Workload Analytics](./docs/06-calendar-and-workload.md)**: Calendar view, member capacity tracking, workload balancing.
-- **[👥 Team & User Administration](./docs/07-team-and-user-administration.md)**: Team domains, admin user management, grabbable profile settings carousel.
-- **[💾 Database Operations & Backups](./docs/08-database-and-backups.md)**: SQLite vs PostgreSQL, in-app backup UI, terminal CLI utility (`db-cli.ts`), Docker deployment.
+| Dashboard | Dependency graph |
+| :---: | :---: |
+| ![Dashboard with task totals, assigned tasks and a status chart](docs/images/dashboard.png) | ![Graph of tasks connected by their dependencies](docs/images/graph.png) |
 
----
+![Planning page with a roadmap and milestone progress](docs/images/planning.png)
 
-## Key Features
+*Screenshots use sample data.*
 
-- **Dynamic Kanban Board**: Drag-and-drop task status transitions across Backlog, To Do, In Progress, In Review, and Done.
-- **Git Branch Automation**: Connect GitHub or GitLab repositories to create remote feature/fix branches directly from task cards with automated naming conventions, terminal checkout helpers, detailed API error diagnostics, and secure role-based authorization (restricting repository configurations to Admins, Managers, and Project Owners).
-- **Interactive Dependency Task Graph**: Visualize upstream blockers and sub-task node trees using `@xyflow/react` and Dagre.
-- **D3.js Timeline Chart**: Interactive Gantt chart view for sprint roadmap tracking and date ranges.
-- **Documentation Hub**: Write and preview PRDs, architecture guides, and meeting notes with full Markdown syntax highlighting.
-- **Grabbable Profile Carousel**: Smooth swipeable/grabbable settings carousel for user profiles, skills, and admin tools without scrollbar noise.
-- **Multi-Engine Database Support**: Seamless zero-config SQLite for development/VPS hosting, with optional PostgreSQL support and full JSON/SQLite backup & restore CLI utilities.
+## Tech stack
 
----
+| Part | Built with |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS |
+| Charts and graphs | D3, React Flow, Dagre, Recharts |
+| Backend | Node.js, Express |
+| Database | SQLite by default, PostgreSQL optional |
 
-## Tech Stack
+## Run it locally
 
-- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS, Lucide React, Framer Motion (`motion/react`)
-- **Data Visualizations**: `@xyflow/react`, Dagre, Recharts, D3.js
-- **Backend Application**: Node.js + Express.js API (bundle output via `esbuild`)
-- **Database Architecture**: SQLite (`sqlite3`) default with optional PostgreSQL (`pg`) support
+You need Node.js 22.19 or newer.
 
----
-
-## Quick Start Guide
-
-### 1. Installation
 ```bash
 npm install
-```
-
-### 2. Environment Setup
-Copy `.env.example` to `.env` or declare environment variables:
-```env
-# Optional PostgreSQL URL (defaults to local SQLite if omitted)
-DATABASE_URL="postgres://user:password@localhost:5432/dbname"
-
-# APP_URL
-APP_URL="http://localhost:3000"
-```
-
-### 3. Start Development Server
-Starts the Express server with Vite middleware on port 3000:
-```bash
 npm run dev
 ```
 
-### 4. Build & Run Production
+Open http://localhost:3000 and create an account. The first account becomes the Super Admin.
+
+No configuration is needed: data is saved to `database.sqlite` in the project folder. To use PostgreSQL, Google, GitHub or GitLab sign-in, or email, copy `.env.example` to `.env` and fill in the parts you need.
+
+## Run it in production
+
+Copy `.env.example` to `.env` and set these three values. The app will not start in production without them.
+
+| Variable | What it is |
+| --- | --- |
+| `SECRET_KEY` | Signs login sessions. At least 16 characters. |
+| `TOKEN_ENCRYPTION_KEY` | Encrypts saved Git access tokens. At least 16 characters, and different from `SECRET_KEY`. |
+| `APP_URL` | The full address of your site, such as `https://tasks.example.com`. |
+
+Run this once for each key to generate a random value:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+**With Docker**, which includes PostgreSQL. Change `POSTGRES_PASSWORD` in `.env` first.
+
+```bash
+docker compose up -d --build
+```
+
+**Without Docker:**
+
 ```bash
 npm run build
 npm start
 ```
 
----
-
-## Database CLI Quick Reference
-
-Manage database snapshots and JSON data portability via terminal:
+## Tests
 
 ```bash
-# View database stats and table row counts
-npm run db-cli stats
-
-# Backup database to ./backups/
-npm run db-cli backup
-
-# Export all database records to portable JSON
-npm run db-cli export-json ./backups/export.json
-
-# Restore database from JSON backup file
-npm run db-cli import-json ./backups/export.json
+npm test       # run the tests
+npm run lint   # check the types
 ```
 
----
+The tests cover tasks and dependencies, role permissions, OAuth sign-up rules, webhook signatures, and backup and restore.
+
+## Database commands
+
+These work on the local SQLite database.
+
+```bash
+npm run db-cli stats                                # show table sizes
+npm run db-cli backup                               # save a copy to ./backups
+npm run db-cli export-json ./backups/export.json    # export everything as JSON
+npm run db-cli import-json ./backups/export.json    # replace all data with an export
+```
+
+## Documentation
+
+1. [Getting started and sign-in](docs/01-getting-started.md)
+2. [Projects and boards](docs/02-project-and-board-management.md)
+3. [Planning, timeline and task graph](docs/03-planning-and-visualizations.md)
+4. [Git and branches](docs/04-git-and-branch-management.md)
+5. [Documents](docs/05-documents-and-wiki.md)
+6. [Calendar and workload](docs/06-calendar-and-workload.md)
+7. [Teams and users](docs/07-team-and-user-administration.md)
+8. [Database and backups](docs/08-database-and-backups.md)
 
 ## License
 
 Proprietary and closed source. Copyright (c) 2026 Amir Hossein Falizi. All rights reserved.
-
